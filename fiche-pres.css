@@ -627,18 +627,22 @@
 
 /* 15 — BANC DE POISSONS */
 
+/* BANC DE POISSONS — GAUCHE */
+
 .elsewhere-fiche-banc {
     position: absolute;
     display: block !important;
-    top: 384px;
-    left: 43px;
-    width: 176px;
-    height: 65px;
+
+    top: 380px;
+    left: 15px;
+
+    width: 250px;
+    height: 100px;
 
     background: transparent;
     background-image: var(--elsewhere-fiche-banc-url);
     background-size: contain;
-    background-position: center;
+    background-position: left top;
     background-repeat: no-repeat;
 
     -webkit-mask: none;
@@ -756,4 +760,23 @@
 .elsewhere-fiche .elsewhere-fiche-page-6 > br,
 .elsewhere-fiche .elsewhere-fiche-don > br {
     display: none !important;
+}
+/* POISSONS BLEUS — DROITE */
+
+.elsewhere-fiche::after {
+    width: 125px !important;
+    height: 125px !important;
+
+    top: 275px !important;
+    left: 545px !important;
+
+    right: auto !important;
+    bottom: auto !important;
+
+    background-size: contain !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+
+    z-index: 10;
+    pointer-events: none;
 }
