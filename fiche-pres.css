@@ -727,3 +727,32 @@
 .elsewhere-fiche-limites > br {
     display: none !important;
 }
+/* 19 — AJUSTEMENT DES ESPACEMENTS DES DONS */
+
+.elsewhere-fiche .elsewhere-fiche-don {
+    margin: 0 0 15px !important;
+    padding: 0 !important;
+}
+
+.elsewhere-fiche .elsewhere-fiche-don > b {
+    margin: 0 0 8px !important;
+}
+
+.elsewhere-fiche .elsewhere-fiche-don .elsewhere-fiche-texte {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.elsewhere-fiche .elsewhere-fiche-limites {
+    margin: 6px 0 0 !important;
+    padding: 5px 0 0 !important;
+}
+
+.elsewhere-fiche .elsewhere-fiche-don:last-child {
+    margin-bottom: 0 !important;
+}
+
+.elsewhere-fiche .elsewhere-fiche-page-6 > br,
+.elsewhere-fiche .elsewhere-fiche-don > br {
+    display: none !important;
+}
