@@ -622,3 +622,72 @@
     z-index: 1;
     pointer-events: none;
 }
+/* ==========================================
+   16 — CORRECTION DU CONTRASTE EN MODE SOMBRE
+   ========================================== */
+
+[data-color-scheme="dark"] .elsewhere-fiche {
+    color: var(--colorAldou3);
+}
+
+/* Nom du personnage */
+
+[data-color-scheme="dark"] .elsewhere-fiche-nom {
+    color: var(--colorAldou3);
+}
+
+/* Navigation */
+
+[data-color-scheme="dark"] .elsewhere-fiche-navigation label {
+    color: var(--colorAldou3);
+}
+
+/* Onglet actif */
+
+[data-color-scheme="dark"] .elsewhere-fiche-navigation label:hover {
+    color: var(--colorAldou5);
+}
+
+[data-color-scheme="dark"] .elsewhere-fiche-radio-1:checked ~
+.elsewhere-fiche-navigation .elsewhere-fiche-tab-1,
+
+[data-color-scheme="dark"] .elsewhere-fiche-radio-2:checked ~
+.elsewhere-fiche-navigation .elsewhere-fiche-tab-2,
+
+[data-color-scheme="dark"] .elsewhere-fiche-radio-3:checked ~
+.elsewhere-fiche-navigation .elsewhere-fiche-tab-3,
+
+[data-color-scheme="dark"] .elsewhere-fiche-radio-4:checked ~
+.elsewhere-fiche-navigation .elsewhere-fiche-tab-4,
+
+[data-color-scheme="dark"] .elsewhere-fiche-radio-5:checked ~
+.elsewhere-fiche-navigation .elsewhere-fiche-tab-5,
+
+[data-color-scheme="dark"] .elsewhere-fiche-radio-6:checked ~
+.elsewhere-fiche-navigation .elsewhere-fiche-tab-6,
+
+[data-color-scheme="dark"] .elsewhere-fiche-radio-7:checked ~
+.elsewhere-fiche-navigation .elsewhere-fiche-tab-7 {
+    color: var(--colorfontAldou1);
+}
+
+/* Contenu et informations */
+
+[data-color-scheme="dark"] .elsewhere-fiche-page,
+[data-color-scheme="dark"] .elsewhere-fiche-ligne,
+[data-color-scheme="dark"] .elsewhere-fiche-ligne b,
+[data-color-scheme="dark"] .elsewhere-fiche-texte,
+[data-color-scheme="dark"] .elsewhere-fiche-pseudo,
+[data-color-scheme="dark"] .elsewhere-fiche-don {
+    color: var(--colorAldou3);
+}
+
+/* Capsules des dons */
+
+[data-color-scheme="dark"] .elsewhere-fiche-don > b {
+    color: var(--colorAldou3);
+}
+
+[data-color-scheme="dark"] .elsewhere-fiche-don-2 > b {
+    color: var(--colorfontAldou1);
+}
