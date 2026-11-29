@@ -669,3 +669,22 @@
 .elsewhere-fiche .elsewhere-fiche-don-2 > b {
     color: var(--elsewhere-fiche-texte-actif) !important;
 }
+/* 17 — QUARTIER DE RÉSIDENCE */
+
+.elsewhere-fiche-quartier {
+    margin: 0 25px 12px 8px !important;
+    padding: 0 0 8px !important;
+    border-bottom: 1px solid var(--colorAldou3);
+    font-family: var(--fontAldou1), sans-serif;
+    font-size: 11px;
+    color: var(--elsewhere-fiche-texte-clair) !important;
+    text-align: left;
+}
+
+.elsewhere-fiche-quartier b {
+    font-family: var(--fontAldou2), sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--elsewhere-fiche-texte-clair) !important;
+}
