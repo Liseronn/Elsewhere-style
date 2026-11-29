@@ -1,501 +1,750 @@
+/* ======================================================
+   ELSEWHERE — FICHE DE PRÉSENTATION
+   Version Forumactif / phpBB2
+   ====================================================== */
 
-/* ==========================================
-   ELSEWHERE — FICHE DE PRESENTATION V10
-   Poissons remontes + separateurs en points
-   ========================================== */
 
-.fiche-pres {
-  --fp-rose: #f1dcd3;
-  --fp-fond: #dfc9bd;
-  --fp-contenu: #f3e5de;
-  --fp-bleu: #91c4e5;
-  --fp-texte: #171717;
+/* ======================================================
+   01. PARAMÈTRES ET STRUCTURE GÉNÉRALE
+   ====================================================== */
 
-  position: relative;
-  isolation: isolate;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 750px;
-  min-height: 490px;
-  margin: 20px auto;
-  padding: 25px 30px 55px;
-  background: var(--fp-rose);
-  color: var(--fp-texte);
-  font-family: var(--fontAldou1), Montserrat, sans-serif;
-  font-size: 11px;
-  line-height: 1.5;
+.elsewhere-fiche {
+    --elsewhere-fiche-largeur: 700px;
+    --elsewhere-fiche-hauteur: 450px;
+    --elsewhere-fiche-portrait-l: 170px;
+    --elsewhere-fiche-portrait-h: 370px;
+    --elsewhere-fiche-contenu-l: 418px;
+    --elsewhere-fiche-contenu-h: 256px;
+
+    position: relative;
+    isolation: isolate;
+    display: block;
+    width: var(--elsewhere-fiche-largeur);
+    height: var(--elsewhere-fiche-hauteur);
+    margin: 20px auto;
+    padding: 0;
+    background: transparent;
+    color: var(--colorfontAldou1);
+    font-family: var(--fontAldou1), sans-serif;
+    font-size: 11px;
+    line-height: 1.4;
+    text-align: left;
+    overflow: visible;
 }
 
-.fiche-pres *,
-.fiche-pres *::before,
-.fiche-pres *::after {
-  box-sizing: border-box;
+.elsewhere-fiche,
+.elsewhere-fiche * {
+    box-sizing: border-box;
 }
 
-.fiche-pres br {
-  display: none !important;
+.elsewhere-fiche img {
+    display: block;
+    max-width: none;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    box-shadow: none;
 }
 
-/* STRUCTURE */
-
-.fiche-pres .fiche-pres-layout {
-  display: flex !important;
-  flex-direction: row !important;
-  flex-wrap: nowrap !important;
-  align-items: flex-start !important;
-  width: 100%;
-  min-height: 420px;
-  gap: 0 !important;
+.elsewhere-fiche p {
+    margin: 0 0 12px;
+    padding: 0;
 }
 
-/* PORTRAIT */
-
-.fiche-pres .fiche-pres-portrait {
-  position: relative;
-  z-index: 5;
-  display: block !important;
-  flex: 0 0 185px !important;
-  width: 185px !important;
-  height: 405px !important;
-  margin: 0 -5px 0 0 !important;
-  padding: 0 !important;
-  background: transparent !important;
-  overflow: visible !important;
+.elsewhere-fiche p:last-child {
+    margin-bottom: 0;
 }
 
-/* FOND BLEU */
+/* Masque les sauts de ligne automatiques
+   entre les éléments principaux sur Forumactif */
 
-.fiche-pres .fiche-pres-portrait::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: 22px;
-  left: -13px;
-  width: 180px;
-  height: 383px;
-  background: var(--fp-bleu);
-  border-radius: 18px;
+.elsewhere-fiche > br,
+.elsewhere-fiche-navigation > br,
+.elsewhere-fiche-contenu > br,
+.elsewhere-fiche-informations > br {
+    display: none;
 }
 
-/* IMAGE INCLINEE */
 
-.fiche-pres .fiche-pres-portrait > img {
-  position: relative;
-  z-index: 2;
-  display: block !important;
-  width: 170px !important;
-  height: 390px !important;
-  min-width: 170px !important;
-  max-width: 170px !important;
-  min-height: 390px !important;
-  max-height: 390px !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: none !important;
-  border-radius: 15px !important;
-  object-fit: cover !important;
-  object-position: center center !important;
-  box-shadow: none !important;
-  transform: rotate(2deg);
-  transform-origin: center center;
+/* ======================================================
+   02. RECTANGLE PRINCIPAL
+   ====================================================== */
+
+.elsewhere-fiche-fond {
+    position: absolute;
+    top: 28px;
+    left: 60px;
+    width: 575px;
+    height: 347px;
+    border-radius: 13px;
+    background: var(--colorAldou2);
+    z-index: 1;
+    pointer-events: none;
 }
 
-/* PARTIE DROITE */
 
-.fiche-pres .fiche-pres-droite {
-  position: relative;
-  z-index: 2;
-  display: flex !important;
-  flex: 1 1 0 !important;
-  flex-direction: column !important;
-  align-items: stretch !important;
-  width: 0;
-  min-width: 0;
-  min-height: 385px;
-  margin: 0 !important;
-  padding: 0 0 20px 12px !important;
+/* ======================================================
+   03. PORTRAIT DU PERSONNAGE
+   ====================================================== */
+
+/* Support bleu parfaitement droit */
+
+.elsewhere-fiche-portrait-fond {
+    position: absolute;
+    top: 29px;
+    left: 7px;
+    width: 182px;
+    height: 362px;
+    background: var(--colorAldou4);
+    border-radius: 15px;
+    z-index: 3;
+    pointer-events: none;
 }
 
-/* FOND BEIGE FONCE */
+/* Conteneur incliné */
 
-.fiche-pres .fiche-pres-droite::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: 28px;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  background: var(--fp-fond);
-  border-radius: 15px;
+.elsewhere-fiche-portrait {
+    position: absolute;
+    top: 5px;
+    left: 22px;
+    width: var(--elsewhere-fiche-portrait-l);
+    height: var(--elsewhere-fiche-portrait-h);
+    border-radius: 12px;
+    overflow: hidden;
+    transform: skewX(-4.5deg);
+    transform-origin: center;
+    z-index: 5;
+    background: var(--colorAldou3);
 }
 
-/* NOM */
+/* Inclinaison inverse pour préserver l'image */
 
-.fiche-pres .fiche-pres-nom {
-  position: relative;
-  z-index: 2;
-  display: block !important;
-  flex: 0 0 auto;
-  margin: -7px 0 12px !important;
-  padding: 0 !important;
-  color: var(--fp-texte);
-  font-family: var(--fontAldou2), "Poiret One", sans-serif;
-  font-size: 48px;
-  font-weight: 400;
-  line-height: 1.1;
-  text-transform: uppercase;
-  letter-spacing: 1px;
+.elsewhere-fiche-portrait img {
+    position: absolute;
+    top: 0;
+    left: -18px;
+    width: calc(100% + 36px);
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transform: skewX(4.5deg);
+    transform-origin: center;
 }
 
-/* NAVIGATION */
 
-.fiche-pres .fiche-pres-nav {
-  position: relative;
-  z-index: 4;
-  display: flex !important;
-  flex: 0 0 auto;
-  flex-flow: row nowrap !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  gap: 0 !important;
-  width: calc(100% + 10px);
-  min-height: 38px;
-  margin: 0 0 30px -5px !important;
-  padding: 4px 6px !important;
-  background: var(--fp-contenu);
-  border-radius: 30px;
+/* ======================================================
+   04. NOM DU PERSONNAGE
+   ====================================================== */
+
+.elsewhere-fiche-nom {
+    position: absolute;
+    top: 0;
+    left: 226px;
+    width: 460px;
+    height: 54px;
+    margin: 0;
+    padding: 0;
+    color: var(--colorfontAldou1);
+    font-family: var(--fontAldou2), sans-serif;
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -1px;
+    text-transform: uppercase;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    z-index: 6;
 }
 
-.fiche-pres .fiche-pres-nav a {
-  display: inline-flex !important;
-  flex: 0 1 auto !important;
-  align-items: center;
-  justify-content: center;
-  min-width: 0;
-  min-height: 28px;
-  margin: 0 !important;
-  padding: 5px 6px !important;
-  color: var(--fp-texte) !important;
-  background: transparent;
-  border: 0;
-  border-radius: 12px;
-  font-family: var(--fontAldou2), "Poiret One", sans-serif;
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1.1;
-  text-align: center;
-  text-transform: uppercase;
-  text-decoration: none !important;
-  white-space: nowrap;
+
+/* ======================================================
+   05. BOUTONS RADIO
+   ====================================================== */
+
+/* Invisibles visuellement, mais utilisables au clavier */
+
+.elsewhere-fiche > .elsewhere-fiche-radio {
+    position: absolute !important;
+    top: 65px;
+    left: 225px;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    opacity: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
 }
 
-.fiche-pres .fiche-pres-nav a:hover {
-  background: var(--fp-fond);
+
+/* ======================================================
+   06. BARRE DE NAVIGATION
+   ====================================================== */
+
+.elsewhere-fiche-navigation {
+    position: absolute;
+    top: 59px;
+    left: 217px;
+    width: 472px;
+    height: 34px;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 0;
+    background: var(--colorAldou1);
+    border-radius: 13px;
+    z-index: 7;
 }
 
-/* SEPARATEURS EN POINTS */
-
-.fiche-pres .fiche-pres-sep {
-  flex: 0 0 auto;
-  padding: 0 2px;
-  color: #b5a69f;
-  font-size: 10px;
-  line-height: 1;
+.elsewhere-fiche-onglet {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1 1 auto;
+    height: 26px;
+    padding: 0 7px;
+    margin: 0;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--colorfontAldou1);
+    font-family: var(--fontAldou2), sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.3px;
+    text-transform: uppercase;
+    text-decoration: none !important;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
 }
 
-/* PANNEAU CLAIR — V10 */
-
-.fiche-pres .fiche-pres-panels {
-  position: relative;
-  z-index: 2;
-  display: block !important;
-  flex: 0 0 auto;
-  width: 85% !important;
-  min-height: 255px;
-  margin: 0 !important;
-  padding: 0 !important;
+.elsewhere-fiche-onglet:hover {
+    color: var(--colorAldou5);
 }
 
-.fiche-pres .fiche-pres-panel {
-  display: none !important;
-  width: 100% !important;
-  min-height: 245px;
-  max-height: 275px;
-  margin: 0 !important;
-  padding: 18px 20px !important;
-  overflow-x: hidden;
-  overflow-y: auto;
-  background: var(--fp-contenu);
-  color: var(--fp-texte);
-  border-radius: 12px;
-  font-family: var(--fontAldou1), Montserrat, sans-serif;
-  font-size: 11px;
-  line-height: 1.55;
-  scrollbar-width: thin;
-  scrollbar-color: #d7bfb3 transparent;
-}
+/* Étoiles à quatre branches */
 
-/* PROFIL PAR DEFAUT */
-
-.fiche-pres:not(:has(.fiche-pres-panel:target))
-#fp-profil {
-  display: block !important;
-}
-
-/* CHANGEMENT D'ONGLET */
-
-.fiche-pres .fiche-pres-panel:target {
-  display: block !important;
-}
-
-.fiche-pres:has(.fiche-pres-panel:target)
-.fiche-pres-panel:not(:target) {
-  display: none !important;
-}
-
-/* ONGLET ACTIF */
-
-.fiche-pres:not(:has(.fiche-pres-panel:target))
-.fiche-pres-nav a[href="#fp-profil"],
-.fiche-pres:has(#fp-profil:target)
-.fiche-pres-nav a[href="#fp-profil"],
-.fiche-pres:has(#fp-caractere:target)
-.fiche-pres-nav a[href="#fp-caractere"],
-.fiche-pres:has(#fp-funfact:target)
-.fiche-pres-nav a[href="#fp-funfact"],
-.fiche-pres:has(#fp-maison:target)
-.fiche-pres-nav a[href="#fp-maison"],
-.fiche-pres:has(#fp-histoire:target)
-.fiche-pres-nav a[href="#fp-histoire"],
-.fiche-pres:has(#fp-dons:target)
-.fiche-pres-nav a[href="#fp-dons"],
-.fiche-pres:has(#fp-joueur:target)
-.fiche-pres-nav a[href="#fp-joueur"] {
-  background: var(--fp-fond);
-}
-
-/* INFORMATIONS PROFIL */
-
-.fiche-pres .fiche-pres-champ {
-  display: flex !important;
-  flex-direction: row !important;
-  align-items: baseline !important;
-  gap: 8px;
-  min-height: 29px;
-  margin: 0 !important;
-  padding: 5px 0 !important;
-  border-bottom: 1px solid #dfc9bd;
-}
-
-.fiche-pres .fiche-pres-champ b {
-  flex: 0 0 45%;
-  font-family: var(--fontAldou2), "Poiret One", sans-serif;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.2;
-  text-transform: uppercase;
-}
-
-.fiche-pres .fiche-pres-champ span {
-  flex: 1 1 auto;
-  min-width: 0;
-  font-size: 10px;
-  line-height: 1.3;
-}
-
-/* CARACTERE ET HISTOIRE */
-
-.fiche-pres .fiche-pres-texte {
-  display: block;
-  margin: 0;
-  padding: 0;
-  text-align: justify;
-  line-height: 1.75;
-  white-space: pre-line;
-}
-
-/* FUNFACT */
-
-.fiche-pres .fiche-pres-gif {
-  display: block !important;
-  width: 100% !important;
-  height: 110px !important;
-  margin: 0 0 16px !important;
-  border-radius: 12px;
-  object-fit: cover;
-}
-
-/* MAISON ET DONS */
-
-.fiche-pres .fiche-pres-section {
-  display: block;
-  margin: 0 0 22px !important;
-  padding: 0 !important;
-}
-
-.fiche-pres .fiche-pres-section h3 {
-  display: inline-block;
-  min-width: 95px;
-  margin: 0 0 10px;
-  padding: 3px 14px;
-  border-radius: 20px;
-  color: var(--fp-texte);
-  background: var(--fp-fond);
-  font-family: var(--fontAldou2), "Poiret One", sans-serif;
-  font-size: 19px;
-  font-weight: 400;
-  line-height: 1.2;
-  text-transform: uppercase;
-}
-
-.fiche-pres .fiche-pres-section:first-child h3 {
-  background: var(--fp-bleu);
-}
-
-.fiche-pres .fiche-pres-section p {
-  display: block;
-  margin: 0 0 9px !important;
-  padding: 0;
-  text-align: justify;
-}
-
-/* INFORMATIONS JOUEUR */
-
-.fiche-pres .fiche-pres-joueur {
-  display: flex !important;
-  align-items: center !important;
-  gap: 16px;
-  margin: 0 0 15px !important;
-}
-
-.fiche-pres .fiche-pres-joueur img {
-  display: block;
-  flex: 0 0 85px;
-  width: 85px !important;
-  height: 85px !important;
-  object-fit: cover;
-  border-radius: 10px;
-  box-shadow: -7px -5px 0 var(--fp-bleu);
-}
-
-.fiche-pres .fiche-pres-pseudo {
-  font-family: var(--fontAldou2), "Poiret One", sans-serif;
-  font-size: 32px;
-  font-weight: 400;
-  line-height: 1.2;
-  text-transform: uppercase;
-}
-
-/* POISSONS — REMONTES DE 12 PX */
-
-.fiche-pres .fiche-pres-poissons {
-  position: absolute;
-  z-index: 5;
-  right: 2%;
-  bottom: 30px;
-  width: 100px;
-  pointer-events: none;
-}
-
-.fiche-pres .fiche-pres-poissons img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-/* OMBRES */
-
-.fiche-pres .fiche-pres-ombres {
-  position: absolute;
-  z-index: 1;
-  left: 7%;
-  bottom: 7px;
-  width: 170px;
-  opacity: .5;
-  pointer-events: none;
-}
-
-.fiche-pres .fiche-pres-ombres img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-/* MOBILE */
-
-@media (max-width: 560px) {
-
-  .fiche-pres {
-    padding: 15px 10px 35px;
-  }
-
-  .fiche-pres .fiche-pres-portrait {
-    flex: 0 0 30% !important;
-    width: 30% !important;
-    height: 300px !important;
-    margin-right: -8px !important;
-  }
-
-  .fiche-pres .fiche-pres-portrait::before {
-    top: 18px;
-    left: -8px;
-    width: calc(100% - 2px);
-    height: 282px;
-  }
-
-  .fiche-pres .fiche-pres-portrait > img {
-    width: calc(100% - 10px) !important;
-    min-width: 0 !important;
-    max-width: none !important;
-    height: 285px !important;
-    min-height: 285px !important;
-    max-height: 285px !important;
-  }
-
-  .fiche-pres .fiche-pres-droite {
-    padding-left: 8px !important;
-  }
-
-  .fiche-pres .fiche-pres-nom {
-    font-size: 28px;
-  }
-
-  .fiche-pres .fiche-pres-nav {
-    flex-wrap: wrap !important;
-    justify-content: center !important;
-  }
-
-  .fiche-pres .fiche-pres-nav a {
+.elsewhere-fiche-etoile {
+    display: block;
+    flex: 0 0 7px;
+    width: 7px;
+    margin: 0 1px;
+    padding: 0;
+    color: var(--colorAldou3);
     font-size: 10px;
-  }
+    line-height: 1;
+    text-align: center;
+    pointer-events: none;
+}
 
-  .fiche-pres .fiche-pres-panels {
-    width: 90% !important;
-  }
 
-  .fiche-pres .fiche-pres-panel {
-    padding: 12px !important;
-  }
+/* ======================================================
+   07. ONGLET ACTIF
+   ====================================================== */
 
-  .fiche-pres .fiche-pres-poissons {
+.elsewhere-fiche-radio-profil:checked
+~ .elsewhere-fiche-navigation
+.elsewhere-fiche-onglet-profil,
+
+.elsewhere-fiche-radio-caractere:checked
+~ .elsewhere-fiche-navigation
+.elsewhere-fiche-onglet-caractere,
+
+.elsewhere-fiche-radio-funfact:checked
+~ .elsewhere-fiche-navigation
+.elsewhere-fiche-onglet-funfact,
+
+.elsewhere-fiche-radio-maison:checked
+~ .elsewhere-fiche-navigation
+.elsewhere-fiche-onglet-maison,
+
+.elsewhere-fiche-radio-histoire:checked
+~ .elsewhere-fiche-navigation
+.elsewhere-fiche-onglet-histoire,
+
+.elsewhere-fiche-radio-don:checked
+~ .elsewhere-fiche-navigation
+.elsewhere-fiche-onglet-don,
+
+.elsewhere-fiche-radio-joueur:checked
+~ .elsewhere-fiche-navigation
+.elsewhere-fiche-onglet-joueur {
+    background: var(--colorAldou2);
+    color: var(--colorfontAldou1);
+}
+
+
+/* Masquage des étoiles adjacentes à l'onglet actif.
+   Leur emplacement est conservé pour éviter
+   tout déplacement de la navigation. */
+
+.elsewhere-fiche-radio-profil:checked
+~ .elsewhere-fiche-navigation
+.elsewhere-fiche-etoile-1,
+
+.elsewhere-fiche-radio-caractere:checked
+~ .elsewhere-fiche-navigation
+.elsewhere-fiche-etoile-1,
+
+.elsewhere-fiche-radio-caractere:checked
+~ .elsewhere-fiche-navigation
+.elsewhere-fiche-etoile-2,
+
+.elsewhere-fiche-radio-funfact:checked
+~ .elsewhere-fiche-navigation
+.elsewhere-fiche-etoile-2,
+
+.elsewhere-fiche-radio-funfact:checked
+~ .elsewhere-fiche-navigation
+.elsewhere-fiche-etoile-3,
+
+.elsewhere-fiche-radio-maison:checked
+~ .elsewhere-fiche-navigation
+.elsewhere-fiche-etoile-3,
+
+.elsewhere-fiche-radio-maison:checked
+~ .elsewhere-fiche-navigation
+.elsewhere-fiche-etoile-4,
+
+.elsewhere-fiche-radio-histoire:checked
+~ .elsewhere-fiche-navigation
+.elsewhere-fiche-etoile-4,
+
+.elsewhere-fiche-radio-histoire:checked
+~ .elsewhere-fiche-navigation
+.elsewhere-fiche-etoile-5,
+
+.elsewhere-fiche-radio-don:checked
+~ .elsewhere-fiche-navigation
+.elsewhere-fiche-etoile-5,
+
+.elsewhere-fiche-radio-don:checked
+~ .elsewhere-fiche-navigation
+.elsewhere-fiche-etoile-6,
+
+.elsewhere-fiche-radio-joueur:checked
+~ .elsewhere-fiche-navigation
+.elsewhere-fiche-etoile-6 {
+    visibility: hidden;
+}
+
+
+/* Navigation au clavier */
+
+.elsewhere-fiche-radio-profil:focus-visible
+~ .elsewhere-fiche-navigation
+.elsewhere-fiche-onglet-profil,
+
+.elsewhere-fiche-radio-caractere:focus-visible
+~ .elsewhere-fiche-navigation
+.elsewhere-fiche-onglet-caractere,
+
+.elsewhere-fiche-radio-funfact:focus-visible
+~ .elsewhere-fiche-navigation
+.elsewhere-fiche-onglet-funfact,
+
+.elsewhere-fiche-radio-maison:focus-visible
+~ .elsewhere-fiche-navigation
+.elsewhere-fiche-onglet-maison,
+
+.elsewhere-fiche-radio-histoire:focus-visible
+~ .elsewhere-fiche-navigation
+.elsewhere-fiche-onglet-histoire,
+
+.elsewhere-fiche-radio-don:focus-visible
+~ .elsewhere-fiche-navigation
+.elsewhere-fiche-onglet-don,
+
+.elsewhere-fiche-radio-joueur:focus-visible
+~ .elsewhere-fiche-navigation
+.elsewhere-fiche-onglet-joueur {
+    outline: 1px solid var(--colorAldou5);
+    outline-offset: -2px;
+}
+
+
+/* ======================================================
+   08. ZONE PRINCIPALE DE CONTENU
+   ====================================================== */
+
+.elsewhere-fiche-contenu {
+    position: absolute;
+    top: 119px;
+    left: 170px;
+    width: var(--elsewhere-fiche-contenu-l);
+    height: var(--elsewhere-fiche-contenu-h);
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 7px;
+    background: var(--colorAldou1);
+    overflow: hidden;
+    z-index: 2;
+}
+
+.elsewhere-fiche-page {
+    display: none;
+    width: 100%;
+    height: 100%;
+    padding: 16px 25px 16px 45px;
+    margin: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    color: var(--colorfontAldou1);
+    font-family: var(--fontAldou1), sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.4;
+    text-align: left;
+    scrollbar-width: thin;
+    scrollbar-color: var(--colorAldou3) transparent;
+}
+
+
+/* Affichage de la page sélectionnée */
+
+.elsewhere-fiche-radio-profil:checked
+~ .elsewhere-fiche-contenu
+.elsewhere-fiche-page-profil,
+
+.elsewhere-fiche-radio-caractere:checked
+~ .elsewhere-fiche-contenu
+.elsewhere-fiche-page-caractere,
+
+.elsewhere-fiche-radio-funfact:checked
+~ .elsewhere-fiche-contenu
+.elsewhere-fiche-page-funfact,
+
+.elsewhere-fiche-radio-maison:checked
+~ .elsewhere-fiche-contenu
+.elsewhere-fiche-page-maison,
+
+.elsewhere-fiche-radio-histoire:checked
+~ .elsewhere-fiche-contenu
+.elsewhere-fiche-page-histoire,
+
+.elsewhere-fiche-radio-don:checked
+~ .elsewhere-fiche-contenu
+.elsewhere-fiche-page-don,
+
+.elsewhere-fiche-radio-joueur:checked
+~ .elsewhere-fiche-contenu
+.elsewhere-fiche-page-joueur {
+    display: block;
+}
+
+
+/* ======================================================
+   09. BARRE DE DÉFILEMENT
+   ====================================================== */
+
+.elsewhere-fiche-page::-webkit-scrollbar {
+    width: 4px;
+}
+
+.elsewhere-fiche-page::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.elsewhere-fiche-page::-webkit-scrollbar-thumb {
+    background: var(--colorAldou3);
+    border-radius: 10px;
+}
+
+.elsewhere-fiche-page::-webkit-scrollbar-thumb:hover {
+    background: var(--colorAldou5);
+}
+
+
+/* ======================================================
+   10. PROFIL ET INFORMATIONS
+   ====================================================== */
+
+.elsewhere-fiche-page-profil {
+    padding-top: 17px;
+}
+
+.elsewhere-fiche-informations {
+    display: block;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+}
+
+.elsewhere-fiche-ligne {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 3px 8px;
+    width: 100%;
+    min-height: 29.5px;
+    padding: 7px 0 6px;
+    margin: 0;
+    border-bottom: 1px solid var(--colorAldou3);
+}
+
+.elsewhere-fiche-intitule {
+    flex: 0 0 auto;
+    color: var(--colorfontAldou1);
+    font-family: var(--fontAldou2), sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-transform: uppercase;
+}
+
+.elsewhere-fiche-reponse {
+    flex: 1 1 auto;
+    min-width: 0;
+    color: var(--colorfontAldou1);
+    font-family: var(--fontAldou1), sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+
+/* ======================================================
+   11. CARACTÈRE ET HISTOIRE
+   ====================================================== */
+
+.elsewhere-fiche-page-caractere,
+.elsewhere-fiche-page-histoire {
+    padding-top: 17px;
+    text-align: justify;
+}
+
+.elsewhere-fiche-page-caractere p,
+.elsewhere-fiche-page-histoire p {
+    margin: 0 0 13px;
+}
+
+
+/* ======================================================
+   12. FUNFACT ET MAISON
+   ====================================================== */
+
+.elsewhere-fiche-page-funfact,
+.elsewhere-fiche-page-maison {
+    padding-top: 13px;
+    padding-right: 0;
+    padding-left: 35px;
+}
+
+.elsewhere-fiche-banniere {
+    display: block;
+    width: 100%;
+    height: 76px;
+    margin: 0 0 15px;
+    padding: 0;
+    border-radius: 13px 0 0 13px;
+    overflow: hidden;
+    background: var(--colorAldou2);
+}
+
+.elsewhere-fiche-banniere img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.elsewhere-fiche-description {
+    padding: 0 25px 0 8px;
+    text-align: left;
+}
+
+
+/* ======================================================
+   13. DONS DU PERSONNAGE
+   ====================================================== */
+
+.elsewhere-fiche-page-don {
+    padding-top: 8px;
+    padding-left: 35px;
+}
+
+.elsewhere-fiche-don {
+    display: block;
+    width: 100%;
+    margin: 0 0 30px;
+    padding: 0;
+}
+
+.elsewhere-fiche-don:last-child {
+    margin-bottom: 0;
+}
+
+.elsewhere-fiche-don-titre {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 88px;
+    height: 25px;
+    padding: 0;
+    margin: 0 0 12px;
+    border-radius: 20px;
+    background: var(--colorAldou2);
+    color: var(--colorfontAldou1);
+    font-family: var(--fontAldou2), sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.elsewhere-fiche-don-1
+.elsewhere-fiche-don-titre,
+
+.elsewhere-fiche-don-3
+.elsewhere-fiche-don-titre {
+    background: var(--colorAldou4);
+}
+
+.elsewhere-fiche-don-2
+.elsewhere-fiche-don-titre {
+    background: var(--colorAldou2);
+}
+
+.elsewhere-fiche-don-description {
+    color: var(--colorfontAldou1);
+    font-family: var(--fontAldou1), sans-serif;
+    font-size: 11px;
+    line-height: 1.4;
+    text-align: left;
+}
+
+
+/* ======================================================
+   14. INFORMATIONS DU JOUEUR
+   ====================================================== */
+
+.elsewhere-fiche-page-joueur {
+    padding-top: 9px;
+    padding-left: 27px;
+    padding-right: 38px;
+}
+
+.elsewhere-fiche-joueur-entete {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    min-height: 74px;
+    padding: 0;
+    margin: 0 0 5px;
+}
+
+/* Superposition de l'avatar */
+
+.elsewhere-fiche-joueur-avatar {
+    position: relative;
+    flex: 0 0 73px;
+    width: 73px;
+    height: 73px;
+}
+
+.elsewhere-fiche-joueur-avatar::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 65px;
-  }
-}
-/* Fond beige foncé /
-.fiche-pres .fiche-pres-droite::before {
-  left: -65px;
-  right: 55px;
-  bottom: 45px;
+    height: 65px;
+    border-radius: 13px;
+    background: var(--colorAldou4);
 }
 
-/ Fond beige clair */
-.fiche-pres .fiche-pres-panels {
-  width: calc(85% + 65px) !important;
-  margin-left: -65px !important;
+.elsewhere-fiche-joueur-avatar img {
+    position: absolute;
+    top: 6px;
+    left: 7px;
+    width: 65px;
+    height: 65px;
+    border-radius: 5px;
+    object-fit: cover;
+    object-position: center;
 }
 
-.fiche-pres .fiche-pres-panel {
-  min-height: 275px;
+/* Pseudonyme */
+
+.elsewhere-fiche-joueur-pseudo {
+    flex: 1;
+    min-width: 0;
+    color: var(--colorfontAldou1);
+    font-family: var(--fontAldou2), sans-serif;
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1.1;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+}
+
+.elsewhere-fiche-page-joueur
+.elsewhere-fiche-ligne {
+    min-height: 30px;
+}
+
+.elsewhere-fiche-page-joueur
+.elsewhere-fiche-intitule {
+    font-size: 12px;
+}
+
+
+/* ======================================================
+   15. DÉCORATIONS MARINES
+   ====================================================== */
+
+/* Poissons bleus et bulles.
+   L'image doit être un PNG transparent. */
+
+.elsewhere-fiche-poissons {
+    position: absolute;
+    top: 282px;
+    left: 544px;
+    width: 110px;
+    height: 110px;
+    background-image: var(--elsewhere-fiche-image-poissons, none);
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 9;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Banc de poissons sous le portrait.
+   Le masque récupère automatiquement la couleur
+   du thème clair ou sombre. */
+
+.elsewhere-fiche-banc {
+    position: absolute;
+    top: 384px;
+    left: 43px;
+    width: 176px;
+    height: 65px;
+    background-color: var(--colorAldou3);
+
+    -webkit-mask-image: var(--elsewhere-fiche-image-banc, none);
+    -webkit-mask-size: contain;
+    -webkit-mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+
+    mask-image: var(--elsewhere-fiche-image-banc, none);
+    mask-size: contain;
+    mask-position: center;
+    mask-repeat: no-repeat;
+
+    opacity: 0.65;
+    z-index: 0;
+    pointer-events: none;
+    user-select: none;
 }
