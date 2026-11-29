@@ -7,8 +7,8 @@
 /* 01 — PARAMÈTRES GÉNÉRAUX */
 
 .elsewhere-fiche {
-    --elsewhere-fiche-poissons-url: url('URL_POISSONS_BLEUS');
-    --elsewhere-fiche-banc-url: url('URL_BANC_POISSONS');
+    --elsewhere-fiche-poissons-url: url('https://zupimages.net/up/26/47/v0kx.png');
+    --elsewhere-fiche-banc-url: url('https://zupimages.net/up/26/47/ob3x.png');
 
     /* Couleurs locales de la fiche */
     --elsewhere-fiche-texte-clair: var(--colorfontAldou1);
@@ -730,7 +730,7 @@
 /* 19 — AJUSTEMENT DES ESPACEMENTS DES DONS */
 
 .elsewhere-fiche .elsewhere-fiche-don {
-    margin: 0 0 12px !important;
+    margin: 0 0 8px !important;
     padding: 0 !important;
 }
 
