@@ -688,3 +688,42 @@
     text-transform: uppercase;
     color: var(--elsewhere-fiche-texte-clair) !important;
 }
+/* 18 — TROISIÈME DON ET LIMITES */
+
+.elsewhere-fiche .elsewhere-fiche-don-3 > b {
+    background: var(--colorAldou4);
+    color: var(--elsewhere-fiche-texte-don) !important;
+}
+
+.elsewhere-fiche .elsewhere-fiche-limites {
+    display: block;
+    margin: 10px 0 0 !important;
+    padding: 8px 0 0 !important;
+    border-top: 1px solid var(--colorAldou3);
+    font-family: var(--fontAldou1), sans-serif;
+    font-size: 11px;
+    line-height: 1.4;
+    color: var(--elsewhere-fiche-texte-clair) !important;
+    text-align: left;
+}
+
+.elsewhere-fiche .elsewhere-fiche-limites b {
+    display: inline !important;
+    font-family: var(--fontAldou2), sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--elsewhere-fiche-texte-clair) !important;
+}
+
+.elsewhere-fiche .elsewhere-fiche-don {
+    margin-bottom: 22px !important;
+}
+
+.elsewhere-fiche .elsewhere-fiche-don:last-child {
+    margin-bottom: 0 !important;
+}
+
+.elsewhere-fiche-limites > br {
+    display: none !important;
+}
