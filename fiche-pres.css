@@ -921,13 +921,35 @@
     font-synthesis: none;
     z-index: 10;
 }
-/* 20 — INVERSION DES CADRES EN MODE SOMBRE */
+/* 20 — HARMONISATION DES CADRES EN MODE SOMBRE */
 
+/* Grand cadre arrière */
 [data-color-scheme="dark"] .elsewhere-fiche::before {
     background: var(--colorAldou2) !important;
 }
 
+/* Cadre de contenu */
 [data-color-scheme="dark"] .elsewhere-fiche .elsewhere-fiche-contenu {
     background: var(--colorAldou3) !important;
+}
+
+/* Barre de navigation */
+[data-color-scheme="dark"] .elsewhere-fiche .elsewhere-fiche-navigation {
+    background: var(--colorAldou3) !important;
+}
+
+/* Onglet actif */
+[data-color-scheme="dark"] .elsewhere-fiche input:checked ~ .elsewhere-fiche-navigation label {
+    --elsewhere-fiche-fond-actif: var(--colorAldou2);
+}
+
+[data-color-scheme="dark"] .elsewhere-fiche .elsewhere-fiche-radio-1:checked ~ .elsewhere-fiche-navigation .elsewhere-fiche-tab-1,
+[data-color-scheme="dark"] .elsewhere-fiche .elsewhere-fiche-radio-2:checked ~ .elsewhere-fiche-navigation .elsewhere-fiche-tab-2,
+[data-color-scheme="dark"] .elsewhere-fiche .elsewhere-fiche-radio-3:checked ~ .elsewhere-fiche-navigation .elsewhere-fiche-tab-3,
+[data-color-scheme="dark"] .elsewhere-fiche .elsewhere-fiche-radio-4:checked ~ .elsewhere-fiche-navigation .elsewhere-fiche-tab-4,
+[data-color-scheme="dark"] .elsewhere-fiche .elsewhere-fiche-radio-5:checked ~ .elsewhere-fiche-navigation .elsewhere-fiche-tab-5,
+[data-color-scheme="dark"] .elsewhere-fiche .elsewhere-fiche-radio-6:checked ~ .elsewhere-fiche-navigation .elsewhere-fiche-tab-6,
+[data-color-scheme="dark"] .elsewhere-fiche .elsewhere-fiche-radio-7:checked ~ .elsewhere-fiche-navigation .elsewhere-fiche-tab-7 {
+    background: var(--colorAldou2) !important;
 }
 /* FIN — FICHE DE PRÉSENTATION ELSEWHERE V6 */
