@@ -921,4 +921,13 @@
     font-synthesis: none;
     z-index: 10;
 }
+/* 20 — INVERSION DES CADRES EN MODE SOMBRE */
+
+[data-color-scheme="dark"] .elsewhere-fiche::before {
+    background: var(--colorAldou2) !important;
+}
+
+[data-color-scheme="dark"] .elsewhere-fiche .elsewhere-fiche-contenu {
+    background: var(--colorAldou3) !important;
+}
 /* FIN — FICHE DE PRÉSENTATION ELSEWHERE V6 */
