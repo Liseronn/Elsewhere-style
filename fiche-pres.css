@@ -1,6 +1,6 @@
 /* ==========================================
-   ELSEWHERE — FICHE DE PRÉSENTATION V4
-   Correction de la superposition des cadres
+   ELSEWHERE — FICHE DE PRÉSENTATION V5
+   Correction du contraste clair / sombre
    ========================================== */
 
 
@@ -9,6 +9,11 @@
 .elsewhere-fiche {
     --elsewhere-fiche-poissons-url: url('URL_POISSONS_BLEUS');
     --elsewhere-fiche-banc-url: url('URL_BANC_POISSONS');
+
+    /* Couleurs locales de la fiche */
+    --elsewhere-fiche-texte-clair: var(--colorfontAldou1);
+    --elsewhere-fiche-texte-actif: var(--colorfontAldou1);
+    --elsewhere-fiche-texte-don: var(--colorfontAldou1);
 
     position: relative;
     isolation: isolate;
@@ -19,12 +24,23 @@
     padding: 0;
     overflow: visible !important;
     background: transparent;
-    color: var(--colorfontAldou1);
+    color: var(--elsewhere-fiche-texte-clair) !important;
     font-family: var(--fontAldou1), sans-serif;
     font-size: 11px;
     line-height: 1.4;
     text-align: left !important;
 }
+
+
+/* ADAPTATION AU MODE SOMBRE */
+
+[data-color-scheme="dark"] .elsewhere-fiche,
+.elsewhere-fiche[data-color-scheme="dark"] {
+    --elsewhere-fiche-texte-clair: var(--colorAldou3);
+    --elsewhere-fiche-texte-actif: var(--colorfontAldou1);
+    --elsewhere-fiche-texte-don: var(--colorAldou3);
+}
+
 
 .elsewhere-fiche,
 .elsewhere-fiche * {
@@ -55,9 +71,6 @@
 
 
 /* 02 — RECTANGLE PRINCIPAL FONCÉ */
-
-/* V4 : hauteur réduite de 18px.
-   Le cadre clair dépasse désormais en dessous. */
 
 .elsewhere-fiche::before {
     content: "";
@@ -165,7 +178,7 @@
     font-weight: 400;
     line-height: 1.1;
     letter-spacing: -1px;
-    color: var(--colorfontAldou1);
+    color: var(--elsewhere-fiche-texte-clair) !important;
     text-transform: uppercase;
     text-align: left !important;
     white-space: nowrap;
@@ -216,7 +229,7 @@
     z-index: 6;
 }
 
-.elsewhere-fiche-navigation label {
+.elsewhere-fiche .elsewhere-fiche-navigation label {
     display: flex !important;
     align-items: center;
     justify-content: center;
@@ -228,7 +241,7 @@
     border: 0;
     border-radius: 9px;
     background: transparent;
-    color: var(--colorfontAldou1);
+    color: var(--elsewhere-fiche-texte-clair) !important;
     font-family: var(--fontAldou2), sans-serif;
     font-size: 9px !important;
     font-weight: 700;
@@ -241,8 +254,8 @@
     cursor: pointer;
 }
 
-.elsewhere-fiche-navigation label:hover {
-    color: var(--colorAldou5);
+.elsewhere-fiche .elsewhere-fiche-navigation label:hover {
+    color: var(--colorAldou5) !important;
 }
 
 
@@ -253,7 +266,7 @@
     width: 8px;
     font-size: 10px;
     line-height: 1;
-    color: var(--colorAldou3);
+    color: var(--colorAldou3) !important;
     text-align: center;
     pointer-events: none;
 }
@@ -261,28 +274,28 @@
 
 /* 07 — ONGLET ACTIF */
 
-.elsewhere-fiche-radio-1:checked ~
+.elsewhere-fiche .elsewhere-fiche-radio-1:checked ~
 .elsewhere-fiche-navigation .elsewhere-fiche-tab-1,
 
-.elsewhere-fiche-radio-2:checked ~
+.elsewhere-fiche .elsewhere-fiche-radio-2:checked ~
 .elsewhere-fiche-navigation .elsewhere-fiche-tab-2,
 
-.elsewhere-fiche-radio-3:checked ~
+.elsewhere-fiche .elsewhere-fiche-radio-3:checked ~
 .elsewhere-fiche-navigation .elsewhere-fiche-tab-3,
 
-.elsewhere-fiche-radio-4:checked ~
+.elsewhere-fiche .elsewhere-fiche-radio-4:checked ~
 .elsewhere-fiche-navigation .elsewhere-fiche-tab-4,
 
-.elsewhere-fiche-radio-5:checked ~
+.elsewhere-fiche .elsewhere-fiche-radio-5:checked ~
 .elsewhere-fiche-navigation .elsewhere-fiche-tab-5,
 
-.elsewhere-fiche-radio-6:checked ~
+.elsewhere-fiche .elsewhere-fiche-radio-6:checked ~
 .elsewhere-fiche-navigation .elsewhere-fiche-tab-6,
 
-.elsewhere-fiche-radio-7:checked ~
+.elsewhere-fiche .elsewhere-fiche-radio-7:checked ~
 .elsewhere-fiche-navigation .elsewhere-fiche-tab-7 {
     background: var(--colorAldou2);
-    color: var(--colorfontAldou1);
+    color: var(--elsewhere-fiche-texte-actif) !important;
 }
 
 
@@ -329,10 +342,6 @@
 
 /* 08 — CADRE CLAIR AU PREMIER PLAN */
 
-/* Dimensions et position inchangées.
-   Indépendant du rectangle principal foncé.
-   Dépassement inférieur de 18px. */
-
 .elsewhere-fiche-contenu {
     position: absolute;
     top: 119px;
@@ -345,6 +354,7 @@
     border-radius: 7px;
     overflow: hidden;
     text-align: left !important;
+    color: var(--elsewhere-fiche-texte-clair) !important;
     z-index: 2;
 }
 
@@ -358,7 +368,7 @@
     margin: 0 !important;
     overflow-y: auto;
     overflow-x: hidden;
-    color: var(--colorfontAldou1);
+    color: var(--elsewhere-fiche-texte-clair) !important;
     font-family: var(--fontAldou1), sans-serif;
     font-size: 11px !important;
     font-weight: 400;
@@ -375,6 +385,7 @@
     font-size: 11px;
     line-height: 1.4;
     text-align: left !important;
+    color: var(--elsewhere-fiche-texte-clair) !important;
 }
 
 
@@ -431,7 +442,7 @@
     padding: 7px 0 6px !important;
     border: 0;
     border-bottom: 1px solid var(--colorAldou3);
-    color: var(--colorfontAldou1);
+    color: var(--elsewhere-fiche-texte-clair) !important;
     font-family: var(--fontAldou1), sans-serif;
     font-size: 11px !important;
     font-weight: 400;
@@ -444,7 +455,7 @@
     display: inline !important;
     margin: 0 !important;
     padding: 0 !important;
-    color: var(--colorfontAldou1);
+    color: var(--elsewhere-fiche-texte-clair) !important;
     font-family: var(--fontAldou2), sans-serif;
     font-size: 12px !important;
     font-weight: 700;
@@ -477,6 +488,7 @@
     margin: 0 !important;
     padding: 0 !important;
     text-align: left !important;
+    color: var(--elsewhere-fiche-texte-clair) !important;
 }
 
 .elsewhere-fiche-page-3 .elsewhere-fiche-texte,
@@ -498,6 +510,7 @@
     font-size: 11px;
     line-height: 1.4;
     text-align: left !important;
+    color: var(--elsewhere-fiche-texte-clair) !important;
 }
 
 .elsewhere-fiche-don:last-child {
@@ -514,7 +527,7 @@
     padding: 0 !important;
     border-radius: 20px;
     background: var(--colorAldou4);
-    color: var(--colorfontAldou1);
+    color: var(--elsewhere-fiche-texte-don) !important;
     font-family: var(--fontAldou2), sans-serif;
     font-size: 17px;
     font-weight: 700;
@@ -524,6 +537,7 @@
 
 .elsewhere-fiche-don-2 > b {
     background: var(--colorAldou2);
+    color: var(--elsewhere-fiche-texte-actif) !important;
 }
 
 
@@ -574,7 +588,7 @@
 .elsewhere-fiche-pseudo {
     flex: 1;
     min-width: 0;
-    color: var(--colorfontAldou1);
+    color: var(--elsewhere-fiche-texte-clair) !important;
     font-family: var(--fontAldou2), sans-serif;
     font-size: 30px;
     font-weight: 400;
@@ -622,72 +636,27 @@
     z-index: 1;
     pointer-events: none;
 }
-/* ==========================================
-   16 — CORRECTION DU CONTRASTE EN MODE SOMBRE
-   ========================================== */
 
-[data-color-scheme="dark"] .elsewhere-fiche {
-    color: var(--colorAldou3);
+
+/* 16 — PROTECTION CONTRE LES COULEURS FORUMACTIF */
+
+.elsewhere-fiche .elsewhere-fiche-ligne,
+.elsewhere-fiche .elsewhere-fiche-ligne *,
+.elsewhere-fiche .elsewhere-fiche-texte,
+.elsewhere-fiche .elsewhere-fiche-texte *,
+.elsewhere-fiche .elsewhere-fiche-page p,
+.elsewhere-fiche .elsewhere-fiche-page p *,
+.elsewhere-fiche .elsewhere-fiche-pseudo,
+.elsewhere-fiche .elsewhere-fiche-nom {
+    color: var(--elsewhere-fiche-texte-clair) !important;
 }
 
-/* Nom du personnage */
+/* Conservation des couleurs spécifiques aux dons */
 
-[data-color-scheme="dark"] .elsewhere-fiche-nom {
-    color: var(--colorAldou3);
+.elsewhere-fiche .elsewhere-fiche-don > b {
+    color: var(--elsewhere-fiche-texte-don) !important;
 }
 
-/* Navigation */
-
-[data-color-scheme="dark"] .elsewhere-fiche-navigation label {
-    color: var(--colorAldou3);
-}
-
-/* Onglet actif */
-
-[data-color-scheme="dark"] .elsewhere-fiche-navigation label:hover {
-    color: var(--colorAldou5);
-}
-
-[data-color-scheme="dark"] .elsewhere-fiche-radio-1:checked ~
-.elsewhere-fiche-navigation .elsewhere-fiche-tab-1,
-
-[data-color-scheme="dark"] .elsewhere-fiche-radio-2:checked ~
-.elsewhere-fiche-navigation .elsewhere-fiche-tab-2,
-
-[data-color-scheme="dark"] .elsewhere-fiche-radio-3:checked ~
-.elsewhere-fiche-navigation .elsewhere-fiche-tab-3,
-
-[data-color-scheme="dark"] .elsewhere-fiche-radio-4:checked ~
-.elsewhere-fiche-navigation .elsewhere-fiche-tab-4,
-
-[data-color-scheme="dark"] .elsewhere-fiche-radio-5:checked ~
-.elsewhere-fiche-navigation .elsewhere-fiche-tab-5,
-
-[data-color-scheme="dark"] .elsewhere-fiche-radio-6:checked ~
-.elsewhere-fiche-navigation .elsewhere-fiche-tab-6,
-
-[data-color-scheme="dark"] .elsewhere-fiche-radio-7:checked ~
-.elsewhere-fiche-navigation .elsewhere-fiche-tab-7 {
-    color: var(--colorfontAldou1);
-}
-
-/* Contenu et informations */
-
-[data-color-scheme="dark"] .elsewhere-fiche-page,
-[data-color-scheme="dark"] .elsewhere-fiche-ligne,
-[data-color-scheme="dark"] .elsewhere-fiche-ligne b,
-[data-color-scheme="dark"] .elsewhere-fiche-texte,
-[data-color-scheme="dark"] .elsewhere-fiche-pseudo,
-[data-color-scheme="dark"] .elsewhere-fiche-don {
-    color: var(--colorAldou3);
-}
-
-/* Capsules des dons */
-
-[data-color-scheme="dark"] .elsewhere-fiche-don > b {
-    color: var(--colorAldou3);
-}
-
-[data-color-scheme="dark"] .elsewhere-fiche-don-2 > b {
-    color: var(--colorfontAldou1);
+.elsewhere-fiche .elsewhere-fiche-don-2 > b {
+    color: var(--elsewhere-fiche-texte-actif) !important;
 }
