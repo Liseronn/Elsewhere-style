@@ -912,11 +912,11 @@
     font-synthesis: none;
     -webkit-text-stroke: 0.3px currentColor;
 }
-/* CORRECTION DU NOM EN MODE SOMBRE */
+/* COULEUR DU PRÉNOM EN MODE SOMBRE */
 
 [data-color-scheme="dark"] .elsewhere-fiche .elsewhere-fiche-nom {
-    color: var(--colorAldou3) !important;
-    -webkit-text-stroke: 0.4px var(--colorAldou1);
+    color: var(--colorAldou4) !important;
+    -webkit-text-stroke: 0;
     font-weight: 400 !important;
     font-synthesis: none;
     z-index: 10;
