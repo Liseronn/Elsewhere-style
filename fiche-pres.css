@@ -1,6 +1,6 @@
 /* ==========================================
-   ELSEWHERE — FICHE DE PRÉSENTATION V3
-   Correction du remplissage du portrait
+   ELSEWHERE — FICHE DE PRÉSENTATION V4
+   Correction de la superposition des cadres
    ========================================== */
 
 
@@ -17,6 +17,7 @@
     height: 450px;
     margin: 20px auto;
     padding: 0;
+    overflow: visible !important;
     background: transparent;
     color: var(--colorfontAldou1);
     font-family: var(--fontAldou1), sans-serif;
@@ -53,7 +54,10 @@
 }
 
 
-/* 02 — RECTANGLE PRINCIPAL */
+/* 02 — RECTANGLE PRINCIPAL FONCÉ */
+
+/* V4 : hauteur réduite de 18px.
+   Le cadre clair dépasse désormais en dessous. */
 
 .elsewhere-fiche::before {
     content: "";
@@ -61,7 +65,7 @@
     top: 28px;
     left: 60px;
     width: 575px;
-    height: 347px;
+    height: 329px;
     background: var(--colorAldou2);
     border-radius: 13px;
     z-index: 0;
@@ -81,7 +85,7 @@
 }
 
 
-/* Support bleu : dimensions et position inchangées */
+/* Support bleu */
 
 .elsewhere-fiche-portrait::before {
     content: "";
@@ -113,10 +117,7 @@
 }
 
 
-/* CORRECTION V3 :
-   Image élargie et centrée.
-   Transformation inverse pour éviter toute déformation.
-   Neutralisation des limitations d'images de Forumactif. */
+/* Image élargie et centrée */
 
 .elsewhere-fiche .elsewhere-fiche-portrait-image img {
     position: absolute !important;
@@ -326,7 +327,11 @@
 }
 
 
-/* 08 — ZONE DE CONTENU */
+/* 08 — CADRE CLAIR AU PREMIER PLAN */
+
+/* Dimensions et position inchangées.
+   Indépendant du rectangle principal foncé.
+   Dépassement inférieur de 18px. */
 
 .elsewhere-fiche-contenu {
     position: absolute;
