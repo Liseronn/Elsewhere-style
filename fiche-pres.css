@@ -1,5 +1,6 @@
 /* ==========================================
-   ELSEWHERE — FICHE DE PRÉSENTATION V2
+   ELSEWHERE — FICHE DE PRÉSENTATION V3
+   Correction du remplissage du portrait
    ========================================== */
 
 
@@ -38,6 +39,7 @@
     box-shadow: none;
 }
 
+
 /* Correction des retours automatiques Forumactif */
 
 .elsewhere-fiche > br,
@@ -67,7 +69,7 @@
 }
 
 
-/* 03 — PORTRAIT */
+/* 03 — PORTRAIT DU PERSONNAGE */
 
 .elsewhere-fiche-portrait {
     position: absolute;
@@ -78,7 +80,8 @@
     z-index: 4;
 }
 
-/* Rectangle bleu derrière le portrait */
+
+/* Support bleu : dimensions et position inchangées */
 
 .elsewhere-fiche-portrait::before {
     content: "";
@@ -92,25 +95,58 @@
     z-index: -1;
 }
 
+
+/* Cadre incliné servant de masque */
+
 .elsewhere-fiche-portrait-image {
     position: relative;
+    display: block;
     width: 170px;
     height: 370px;
-    overflow: hidden;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
     border-radius: 12px;
     transform: skewX(-4.5deg);
+    transform-origin: center center;
     background: var(--colorAldou3);
 }
 
-.elsewhere-fiche-portrait-image img {
-    position: absolute;
-    top: 0;
-    left: -18px;
-    width: 206px;
-    height: 370px;
-    object-fit: cover;
-    object-position: center;
-    transform: skewX(4.5deg);
+
+/* CORRECTION V3 :
+   Image élargie et centrée.
+   Transformation inverse pour éviter toute déformation.
+   Neutralisation des limitations d'images de Forumactif. */
+
+.elsewhere-fiche .elsewhere-fiche-portrait-image img {
+    position: absolute !important;
+    display: block !important;
+
+    top: 50% !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+
+    width: 220px !important;
+    min-width: 220px !important;
+    max-width: none !important;
+
+    height: 370px !important;
+    min-height: 370px !important;
+    max-height: none !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+
+    object-fit: cover !important;
+    object-position: center center;
+
+    transform: translate(-50%, -50%) skewX(4.5deg) !important;
+    transform-origin: center center;
+
+    box-shadow: none !important;
 }
 
 
@@ -208,6 +244,7 @@
     color: var(--colorAldou5);
 }
 
+
 /* Étoiles */
 
 .elsewhere-fiche-etoile {
@@ -255,26 +292,31 @@
 
 .elsewhere-fiche-radio-2:checked ~
 .elsewhere-fiche-navigation .elsewhere-fiche-etoile-1,
+
 .elsewhere-fiche-radio-2:checked ~
 .elsewhere-fiche-navigation .elsewhere-fiche-etoile-2,
 
 .elsewhere-fiche-radio-3:checked ~
 .elsewhere-fiche-navigation .elsewhere-fiche-etoile-2,
+
 .elsewhere-fiche-radio-3:checked ~
 .elsewhere-fiche-navigation .elsewhere-fiche-etoile-3,
 
 .elsewhere-fiche-radio-4:checked ~
 .elsewhere-fiche-navigation .elsewhere-fiche-etoile-3,
+
 .elsewhere-fiche-radio-4:checked ~
 .elsewhere-fiche-navigation .elsewhere-fiche-etoile-4,
 
 .elsewhere-fiche-radio-5:checked ~
 .elsewhere-fiche-navigation .elsewhere-fiche-etoile-4,
+
 .elsewhere-fiche-radio-5:checked ~
 .elsewhere-fiche-navigation .elsewhere-fiche-etoile-5,
 
 .elsewhere-fiche-radio-6:checked ~
 .elsewhere-fiche-navigation .elsewhere-fiche-etoile-5,
+
 .elsewhere-fiche-radio-6:checked ~
 .elsewhere-fiche-navigation .elsewhere-fiche-etoile-6,
 
@@ -357,7 +399,7 @@
 }
 
 
-/* 09 — SCROLLBAR */
+/* 09 — BARRE DE DÉFILEMENT */
 
 .elsewhere-fiche-page::-webkit-scrollbar {
     width: 4px;
