@@ -616,7 +616,7 @@
 .elsewhere-fiche .elsewhere-fiche-don {
     display: block;
 
-    margin: 0 0 5px !important;
+    margin: 0 0 3px !important;
     padding: 0 !important;
 
     font-size: 11px;
@@ -911,5 +911,14 @@
     font-weight: 400 !important;
     font-synthesis: none;
     -webkit-text-stroke: 0.3px currentColor;
+}
+/* CORRECTION DU NOM EN MODE SOMBRE */
+
+[data-color-scheme="dark"] .elsewhere-fiche .elsewhere-fiche-nom {
+    color: var(--colorAldou3) !important;
+    -webkit-text-stroke: 0.4px var(--colorAldou1);
+    font-weight: 400 !important;
+    font-synthesis: none;
+    z-index: 10;
 }
 /* FIN — FICHE DE PRÉSENTATION ELSEWHERE V6 */
