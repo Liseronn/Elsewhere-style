@@ -903,5 +903,13 @@
     text-shadow: none !important;
 }
 
+/* RENFORCEMENT DES INTITULÉS */
 
+.elsewhere-fiche label,
+.elsewhere-fiche b,
+.elsewhere-fiche strong {
+    font-weight: 400 !important;
+    font-synthesis: none;
+    -webkit-text-stroke: 0.3px currentColor;
+}
 /* FIN — FICHE DE PRÉSENTATION ELSEWHERE V6 */
