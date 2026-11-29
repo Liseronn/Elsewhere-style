@@ -166,46 +166,37 @@
 
 /* 04 — NOM DU PERSONNAGE */
 
-.elsewhere-fiche-nom {
+.elsewhere-fiche .elsewhere-fiche-nom {
     position: absolute;
     top: 0;
     left: 226px;
     width: 460px;
     height: 55px;
-    margin: 0;
-    padding: 0;
 
-    display: flex;
+    margin: 0 !important;
+    padding: 0 !important;
+
+    display: flex !important;
     align-items: center;
 
     font-family: var(--fontAldou2), sans-serif;
-    font-size: 48px;
+    font-size: 32px !important;
     font-weight: 400;
-    line-height: 1;
+    line-height: 0.85 !important;
     letter-spacing: -1px;
 
     color: var(--elsewhere-fiche-texte-clair) !important;
 
     text-transform: uppercase;
     text-align: left !important;
-    white-space: normal;
-    overflow-wrap: anywhere;
+
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    overflow-wrap: anywhere !important;
 
     z-index: 5;
 }
-
-/* Noms longs */
-
-.elsewhere-fiche-nom-long {
-    font-size: 32px;
-}
-
-/* Noms très longs */
-
-.elsewhere-fiche-nom-tres-long {
-    font-size: 25px;
-}
-
 /* 05 — BOUTONS RADIO */
 
 .elsewhere-fiche > input[type="radio"] {
